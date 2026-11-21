@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <title>Our Wedding Gallery — Adeife & Oluwagbenga</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="/styles/gallery.css">
+</head>
+
+<body class="gallery-page">
+
+    <header class="gallery-header">
+        <a href="index.html" class="gallery-back">
+            &larr;
+        </a>
+
+        <a href="index.html" class="gallery-logo">
+            Adeife &amp; Oluwagbenga · #HelloToForever'26
+        </a>
+    </header>
+
+    <main class="gallery-main">
+
+        <div class="gallery-intro">
+            <h1>Our Wedding Gallery</h1>
+            <p>Every smile, every moment, every beautiful memory.</p>
+        </div>
+
+        <div id="gallery-status" class="gallery-status">
+            Loading wedding photos...
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+
+    </main>
+
+    <!-- PHOTO LIGHTBOX -->
+    <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true">
+        <button id="gallery-close" class="gallery-close" type="button" aria-label="Close photo">&times;</button>
+
+        <button id="gallery-prev" class="gallery-nav gallery-prev" type="button"
+            aria-label="Previous photo">&#10094;</button>
+
+        <img id="gallery-lightbox-image" src="" alt="Wedding memory">
+
+        <button id="gallery-next" class="gallery-nav gallery-next" type="button"
+            aria-label="Next photo">&#10095;</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/scripts/supabase-config.js"></script>
+    <script src="/scripts/gallery.js"></script>
+
+</body>
+
+</html>

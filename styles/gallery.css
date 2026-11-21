@@ -1,0 +1,455 @@
+
+/* =========================================
+   WEDDING GALLERY
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.gallery-page {
+  min-height: 100vh;
+  margin: 0;
+  background: #f8f8f6;
+  overflow-x: hidden;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 22px 6%;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.gallery-back {
+  flex-shrink: 0;
+  text-decoration: none;
+  color: #4b5b50;
+  font-size: 30px;
+  font-weight: bolder;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-back:hover {
+  opacity: 0.6;
+}
+
+.gallery-logo {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(18px, 2.5vw, 25px);
+  text-decoration: none;
+  color: black;
+  text-align: center;
+}
+
+.gallery-logo span {
+  font-style: italic;
+}
+
+.gallery-header p {
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: right;
+  color: #4b5b50;
+}
+
+.gallery-main {
+  width: min(1200px, 90%);
+  margin: 40px auto;
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.gallery-intro h1 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(35px, 6vw, 65px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 10px 0;
+  color: black;
+}
+
+.gallery-intro p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+
+.gallery-status {
+  text-align: center;
+  padding: 30px 10px;
+  color: #555;
+  font-size: 14px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.gallery-grid figure {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.gallery-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.gallery-photo:hover {
+  transform: scale(1.03);
+}
+
+.gallery-caption {
+  padding: 10px 2px;
+  color: #4b5b50;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   LIGHTBOX
+========================================= */
+
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  background: rgba(0, 0, 0, 0.96);
+}
+
+.gallery-lightbox.active {
+  display: flex;
+}
+
+.gallery-lightbox img {
+  display: block;
+  max-width: 85%;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.gallery-close,
+.gallery-nav {
+  position: absolute;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gallery-close {
+  top: 18px;
+  right: 28px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.gallery-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 35px;
+  padding: 15px;
+}
+
+.gallery-prev {
+  left: 20px;
+}
+
+.gallery-next {
+  right: 20px;
+}
+
+.gallery-close:hover,
+.gallery-nav:hover {
+  opacity: 0.65;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+  .gallery-main {
+    width: 92%;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-header {
+    padding: 20px 4%;
+  }
+
+  .gallery-lightbox {
+    padding: 35px;
+  }
+}
+
+/* =========================================
+   MOBILE DEVICES
+========================================= */
+
+@media (max-width: 768px) {
+  .gallery-header {
+    padding: 18px 5%;
+    gap: 10px;
+  }
+
+  .gallery-logo {
+    font-size: 19px;
+  }
+
+  .gallery-header p {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .gallery-main {
+    width: 92%;
+    margin: 35px auto;
+  }
+
+  .gallery-intro {
+    margin-bottom: 30px;
+  }
+
+  .gallery-intro h1 {
+    font-size: clamp(34px, 8vw, 48px);
+  }
+
+  .gallery-intro p {
+    font-size: 13px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .gallery-photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .gallery-caption {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+
+  .gallery-lightbox {
+    padding: 20px;
+  }
+
+  .gallery-lightbox img {
+    max-width: 100%;
+    max-height: 78vh;
+  }
+
+  .gallery-close {
+    top: 15px;
+    right: 15px;
+    font-size: 35px;
+  }
+
+  .gallery-nav {
+    font-size: 27px;
+    padding: 10px;
+  }
+
+  .gallery-prev {
+    left: 2px;
+  }
+
+  .gallery-next {
+    right: 2px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 480px) {
+  .gallery-header {
+    padding: 16px 4%;
+  }
+
+  .gallery-back {
+    font-size: 19px;
+  }
+
+  .gallery-logo {
+    font-size: 17px;
+  }
+
+  .gallery-header p {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .gallery-main {
+    width: 94%;
+    margin: 28px auto;
+  }
+
+  .gallery-intro {
+    margin-bottom: 25px;
+  }
+
+  .gallery-intro h1 {
+    font-size: 36px;
+  }
+
+  .gallery-intro p {
+    max-width: 300px;
+    margin: 10px auto 0;
+    font-size: 12px;
+  }
+
+  .gallery-grid {
+    gap: 9px;
+  }
+
+  .gallery-caption {
+    font-size: 11px;
+  }
+
+  .gallery-lightbox {
+    padding: 12px;
+  }
+
+  .gallery-lightbox img {
+    max-height: 75vh;
+  }
+
+  .gallery-nav {
+    font-size: 23px;
+  }
+}
+
+/* =========================================
+   EXTRA SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .gallery-header {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .gallery-back {
+    order: 1;
+  }
+
+  .gallery-logo {
+    order: 2;
+    font-size: 17px;
+  }
+
+  .gallery-header p {
+    order: 3;
+    width: 100%;
+    text-align: center;
+    margin-top: 3px;
+  }
+
+  .gallery-main {
+    width: 94%;
+  }
+
+  .gallery-intro h1 {
+    font-size: 32px;
+  }
+
+  .gallery-grid {
+    gap: 7px;
+  }
+
+  .gallery-caption {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   LANDSCAPE PHONES
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .gallery-lightbox {
+    padding: 10px 45px;
+  }
+
+  .gallery-lightbox img {
+    max-height: 90vh;
+    max-width: 85%;
+  }
+
+  .gallery-close {
+    top: 8px;
+    right: 12px;
+    font-size: 30px;
+  }
+
+  .gallery-nav {
+    font-size: 25px;
+  }
+}
+
+/* =========================================
+   UPLOAD NAME FIELD
+========================================= */
+
+.upload-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.upload-name-field input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font: inherit;
+  outline: none;
+}
+
+.upload-name-field input:focus {
+  border-color: #4b5b50;
+}
+
+@media (max-width: 480px) {
+  .upload-name-field input {
+    padding: 12px;
+    font-size: 16px;
+  }
+}
