@@ -848,3 +848,20 @@
 
   console.log("HelloLove'26 initialized successfully ");
 })();
+
+const bgMusic = document.getElementById("bg-music");
+
+bgMusic.volume = 0.5;
+bgMusic.loop = true;
+
+function startMusic() {
+  bgMusic.play().catch((error) => {
+    console.log("Playback requires user interaction:", error);
+  });
+
+  document.removeEventListener("click", startMusic);
+  document.removeEventListener("touchstart", startMusic);
+}
+
+document.addEventListener("click", startMusic);
+document.addEventListener("touchstart", startMusic);

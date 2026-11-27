@@ -919,7 +919,7 @@ button {
   color: rgba(255, 255, 255, 0.7);
 }
 .script {
-  font-family: var(--script);
+  font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(56px, 7vw, 84px);
   line-height: 1.3;
