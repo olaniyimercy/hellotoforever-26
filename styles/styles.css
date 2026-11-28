@@ -1627,6 +1627,9 @@ textarea {
     font-size: clamp(43px, 12vw, 65px);
     line-height: 1;
     margin: 25px 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .h-xl {
@@ -1920,6 +1923,9 @@ textarea {
 
   .script {
     font-size: 55px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
   }
 
   .footer-date {
