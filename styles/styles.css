@@ -628,6 +628,15 @@ button {
   margin-top: 4px;
 }
 
+.party-photo {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin-bottom: 2rem;
+}
+
 /* CAPTURES */
 .live {
   display: flex;
@@ -718,7 +727,7 @@ button {
   }
 }
 .wish {
-  width: 540px;
+  width: 600px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;

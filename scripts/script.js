@@ -222,16 +222,61 @@
   ========================================= */
 
   const party = [
-    "Maid of Honour",
-    "Best Man",
-    "Bridesmaid",
-    "Groomsman",
-    "Bridesmaid",
-    "Groomsman",
-    "Ring Bearer",
-    "Flower Girl",
-    "Page Boy",
-    "Usher",
+    {
+      role: "Maid of Honour",
+      name: "Abigeal",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Best Man",
+      name: "01",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Oluwaseun",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Groomsman",
+      name: "02",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Odunayo",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Aishat",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Rachael",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Ruth",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Abigeal",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Groomsman",
+      name: "03",
+      photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Bridesmaid",
+      name: "Tomisin",
+      photo: "images/fifth-pic.png",
+    },
   ];
 
   const partyScroller = $("#party-scroller");
@@ -239,19 +284,20 @@
   if (partyScroller) {
     partyScroller.innerHTML = party
       .map(
-        (role) => `
-      <div class="party-item">
-        <div class="party-card">
-          <p class="party-role">${esc(role)}</p>
-          <p class="party-name">Coming soon</p>
-        </div>
-
-        <div class="party-meta">
-          <p class="n">Coming soon</p>
-          <p class="r">${esc(role)}</p>
-        </div>
-      </div>
-    `,
+        ({ role, name, photo }) => `
+          <div class="party-item">
+            <div class="party-card">
+              <img
+                src="${esc(photo)}"
+                alt="${esc(name)}"
+                class="party-photo"
+                loading="lazy"
+              />
+              <p class="party-role">${esc(role)}</p>
+              <p class="party-name">${esc(name)}</p>
+            </div>
+          </div>
+        `,
       )
       .join("");
   }
