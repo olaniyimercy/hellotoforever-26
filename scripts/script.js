@@ -225,42 +225,47 @@
     {
       role: "Maid of Honour",
       name: "Abigeal",
-      photo: "images/fifth-pic.png",
+      photo: "Comin",
     },
     {
       role: "Best Man",
-      name: "01",
-      photo: "images/fifth-pic.png",
+      name: "Kris",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Oluwaseun",
-      photo: "images/fifth-pic.png",
-    },
-    {
-      role: "Groomsman",
-      name: "02",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Odunayo",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Groomsman",
+      name: "Dekunle",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Aishat",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Rachael",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Groomsman",
+      name: "Victor",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Ruth",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
@@ -269,13 +274,13 @@
     },
     {
       role: "Groomsman",
-      name: "03",
-      photo: "images/fifth-pic.png",
+      name: "Kelechi",
+      // photo: "images/fifth-pic.png",
     },
     {
       role: "Bridesmaid",
       name: "Tomisin",
-      photo: "images/fifth-pic.png",
+      // photo: "images/fifth-pic.png",
     },
   ];
 
@@ -287,14 +292,15 @@
         ({ role, name, photo }) => `
           <div class="party-item">
             <div class="party-card">
-              <img
-                src="${esc(photo)}"
+              <!--<img
+                src=""
                 alt="${esc(name)}"
                 class="party-photo"
                 loading="lazy"
-              />
+              /> -->
+              <p class="party-name"> Coming Soon</p>
               <p class="party-role">${esc(role)}</p>
-              <p class="party-name">${esc(name)}</p>
+             <!-- <p class="party-name">${esc(name)}</p> -->
             </div>
           </div>
         `,
