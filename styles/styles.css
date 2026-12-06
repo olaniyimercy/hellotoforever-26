@@ -705,7 +705,7 @@ button {
 
 /* WISHES */
 .marquee {
-  margin: 40px calc(var(--pad) * -1) 0;
+  /* margin: 40px calc(var(--pad) * -1) 0; */
   overflow: hidden;
 }
 .marquee-track {
