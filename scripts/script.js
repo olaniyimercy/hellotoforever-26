@@ -335,7 +335,7 @@
 
       const html = rows[index].map(wishCard).join("");
 
-      container.innerHTML = html + html;
+      container.innerHTML = html;
     });
   };
 
