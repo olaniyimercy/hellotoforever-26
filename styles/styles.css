@@ -1289,6 +1289,9 @@ textarea {
 
   .hero-copy {
     padding-top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center
   }
 
   .hero-photo {
@@ -1332,6 +1335,7 @@ textarea {
 
   .small-photo {
     max-width: 270px;
+    display: contents;
   }
 
   .story-card {
