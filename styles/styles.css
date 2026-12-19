@@ -1599,6 +1599,13 @@ textarea {
   :root {
     --pad: 20px;
   }
+  .wish p {
+    font-size: 17px;
+  }
+
+  .courtesy {
+    font-size: 9px;
+  }
 
   .site-header {
     padding: 10px 16px;
@@ -1991,14 +1998,14 @@ textarea {
 
   .fab-wish {
     right: 14px;
-    bottom: 14px;
+    bottom: 75px;
     padding: 13px 19px;
     font-size: 15px;
   }
 
   .fab-music {
     right: 17px;
-    bottom: 78px;
+    bottom: 150px;
     width: 48px;
     height: 48px;
     font-size: 16px;
