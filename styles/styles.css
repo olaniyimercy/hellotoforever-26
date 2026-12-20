@@ -656,9 +656,19 @@ button {
   margin-top: 4px;
 }
 
+/* .party-photo {
+  width: 100%;
+  height: 40rem;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  margin-bottom: 2rem;
+} */
+
 .party-photo {
   width: 100%;
-  height: 400px;
+  aspect-ratio: 1.8 / 3;
+  height: auto;
   object-fit: cover;
   object-position: center;
   display: block;
@@ -741,7 +751,7 @@ button {
   gap: 28px;
   width: max-content;
   align-items: center;
-  animation: scroll 35s linear infinite;
+  animation: scroll 15s linear infinite;
 }
 .marquee-rev .marquee-track {
   animation-direction: reverse;

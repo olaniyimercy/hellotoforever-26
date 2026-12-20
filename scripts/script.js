@@ -223,61 +223,56 @@
     {
       role: "Maid of Honour",
       name: "Abigeal",
-      photo: "Comin",
-    },
-    {
-      role: "Best Man",
-      name: "Kris",
-      // photo: "images/fifth-pic.png",
+      photo: "images/abigeal maid.png",
     },
     {
       role: "Bridesmaid",
       name: "Oluwaseun",
-      // photo: "images/fifth-pic.png",
+      photo: "images/oluwaseun.png",
     },
     {
       role: "Bridesmaid",
       name: "Odunayo",
-      // photo: "images/fifth-pic.png",
-    },
-    {
-      role: "Groomsman",
-      name: "Dekunle",
-      // photo: "images/fifth-pic.png",
+      photo: "images/odunayo.png",
     },
     {
       role: "Bridesmaid",
       name: "Aishat",
-      // photo: "images/fifth-pic.png",
-    },
-    {
-      role: "Bridesmaid",
-      name: "Rachael",
-      // photo: "images/fifth-pic.png",
-    },
-    {
-      role: "Groomsman",
-      name: "Victor",
-      // photo: "images/fifth-pic.png",
+      photo: "images/aishat.png",
     },
     {
       role: "Bridesmaid",
       name: "Ruth",
-      // photo: "images/fifth-pic.png",
+      photo: "images/ruth.png",
     },
     {
       role: "Bridesmaid",
       name: "Abigeal",
-      photo: "images/fifth-pic.png",
-    },
-    {
-      role: "Groomsman",
-      name: "Kelechi",
-      // photo: "images/fifth-pic.png",
+      photo: "images/abigial(2).png",
     },
     {
       role: "Bridesmaid",
       name: "Tomisin",
+      photo: "images/tomisin.png",
+    },
+    {
+      role: "Best Man",
+      name: "Coming soon",
+      // photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Best Man",
+      name: "Coming soon",
+      // photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Best Man",
+      name: "Coming soon",
+      // photo: "images/fifth-pic.png",
+    },
+    {
+      role: "Best Man",
+      name: "Coming soon",
       // photo: "images/fifth-pic.png",
     },
   ];
@@ -290,15 +285,14 @@
         ({ role, name, photo }) => `
           <div class="party-item">
             <div class="party-card">
-              <!--<img
-                src=""
+              <img
+                src="${esc(photo)}"
                 alt="${esc(name)}"
                 class="party-photo"
                 loading="lazy"
-              /> -->
-              <p class="party-name"> Coming Soon</p>
+              />
               <p class="party-role">${esc(role)}</p>
-             <!-- <p class="party-name">${esc(name)}</p> -->
+             <p class="party-name">${esc(name)}</p>
             </div>
           </div>
         `,
