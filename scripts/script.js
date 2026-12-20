@@ -87,18 +87,12 @@
 
     const formattedValue = String(value).padStart(2, "0");
 
-    if (element.textContent === formattedValue) return;
-
-    element.classList.add("changing");
-
-    setTimeout(() => {
-      element.textContent = formattedValue;
-      element.classList.remove("changing");
-    }, 150);
+    element.textContent = formattedValue;
   };
 
   const tick = () => {
-    const diff = WEDDING.getTime() - Date.now();
+    const now = Date.now();
+    const diff = WEDDING.getTime() - now;
 
     if (diff <= 0) {
       Object.values(countdownEls).forEach((element) => {
@@ -106,7 +100,8 @@
       });
 
       if (statusEl) {
-        statusEl.textContent = "Just married!";
+        statusEl.textContent = "Just married!!!";
+        statusEl.classList.add("just-married");
       }
 
       clearInterval(countdownInterval);
@@ -128,7 +123,10 @@
     }
   };
 
+  // Run immediately
   tick();
+
+  // Continue updating every second
   countdownInterval = setInterval(tick, 1000);
 
   /* =========================================

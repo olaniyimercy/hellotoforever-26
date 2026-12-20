@@ -363,6 +363,10 @@ button {
   gap: clamp(12px, 2.5vw, 32px);
   margin-bottom: 18px;
   max-width: 560px;
+  flex-direction: column;
+}
+.countdown-times {
+  display: flex;
 }
 .countdown-item {
   display: flex;
@@ -397,6 +401,30 @@ button {
 .countdown-complete p {
   font-size: 1rem;
 }
+
+
+/* =========================================
+   JUST MARRIED BLINKING ANIMATION
+========================================= */
+
+.status-title.just-married {
+  animation: justMarriedBlink 1.5s ease-in-out infinite;
+  color: #000080;
+  text-transform: uppercase;
+}
+
+@keyframes justMarriedBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.25;
+    transform: scale(1.04);
+  }
+}
+
 
 .status-title {
   font-family: var(--serif);
