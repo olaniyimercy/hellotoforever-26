@@ -222,7 +222,7 @@
   const party = [
     {
       role: "Maid of Honour",
-      name: "Abigeal",
+      name: "Abigail",
       photo: "images/abigeal maid.png",
     },
     {
@@ -247,7 +247,7 @@
     },
     {
       role: "Bridesmaid",
-      name: "Abigeal",
+      name: "Abigail",
       photo: "images/abigial(2).png",
     },
     {
