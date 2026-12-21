@@ -228,7 +228,7 @@
     {
       role: "Bridesmaid",
       name: "Oluwaseun",
-      photo: "images/oluwaseun.png",
+      photo: "images/seun.jpg",
     },
     {
       role: "Bridesmaid",
