@@ -66,7 +66,7 @@
   };
 
   /* =========================================
-     4. WEDDING COUNTDOWN
+     4. WEDDING COUNTDOWN & COUNT-UP
   ========================================= */
 
   const WEDDING = new Date("2026-12-20T13:00:00+01:00");
@@ -85,33 +85,40 @@
   const updateNumber = (element, value) => {
     if (!element) return;
 
-    const formattedValue = String(value).padStart(2, "0");
-
-    element.textContent = formattedValue;
+    element.textContent = String(value).padStart(2, "0");
   };
 
   const tick = () => {
     const now = Date.now();
-    const diff = WEDDING.getTime() - now;
+    const difference = now - WEDDING.getTime();
 
-    if (diff <= 0) {
-      Object.values(countdownEls).forEach((element) => {
-        updateNumber(element, 0);
-      });
+    // BEFORE THE WEDDING
+    if (difference < 0) {
+      const remaining = Math.abs(difference);
+
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+
+      updateNumber(countdownEls.days, days);
+      updateNumber(countdownEls.hours, hours);
+      updateNumber(countdownEls.minutes, minutes);
+      updateNumber(countdownEls.seconds, seconds);
 
       if (statusEl) {
-        statusEl.textContent = "Just married!!!";
-        statusEl.classList.add("just-married");
+        statusEl.textContent = "Counting down to forever";
+        statusEl.classList.remove("just-married");
       }
 
-      clearInterval(countdownInterval);
       return;
     }
 
-    const days = Math.floor(diff / 86400000);
-    const hours = Math.floor((diff % 86400000) / 3600000);
-    const minutes = Math.floor((diff % 3600000) / 60000);
-    const seconds = Math.floor((diff % 60000) / 1000);
+    // AFTER THE WEDDING: COUNT UP
+    const days = Math.floor(difference / 86400000);
+    const hours = Math.floor((difference % 86400000) / 3600000);
+    const minutes = Math.floor((difference % 3600000) / 60000);
+    const seconds = Math.floor((difference % 60000) / 1000);
 
     updateNumber(countdownEls.days, days);
     updateNumber(countdownEls.hours, hours);
@@ -119,14 +126,12 @@
     updateNumber(countdownEls.seconds, seconds);
 
     if (statusEl) {
-      statusEl.textContent = "Counting down to forever";
+      statusEl.textContent = "And So, Forever Begins!";
+      statusEl.classList.add("just-married");
     }
   };
 
-  // Run immediately
   tick();
-
-  // Continue updating every second
   countdownInterval = setInterval(tick, 1000);
 
   /* =========================================
