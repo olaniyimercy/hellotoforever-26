@@ -2519,3 +2519,10 @@ textarea {
     letter-spacing: 0.4px;
   }
 }
+
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
