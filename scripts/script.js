@@ -80,8 +80,6 @@
     seconds: $("#countdown-seconds"),
   };
 
-  let countdownInterval;
-
   const updateNumber = (element, value) => {
     if (!element) return;
 
@@ -132,7 +130,7 @@
   };
 
   tick();
-  countdownInterval = setInterval(tick, 1000);
+  setInterval(tick, 1000);
 
   /* =========================================
      5. STORY SLIDER
@@ -263,22 +261,18 @@
     {
       role: "Best Man",
       name: "Coming soon",
-      // photo: "images/fifth-pic.png",
     },
     {
       role: "Best Man",
       name: "Coming soon",
-      // photo: "images/fifth-pic.png",
     },
     {
       role: "Best Man",
       name: "Coming soon",
-      // photo: "images/fifth-pic.png",
     },
     {
       role: "Best Man",
       name: "Coming soon",
-      // photo: "images/fifth-pic.png",
     },
   ];
 
@@ -290,14 +284,13 @@
         ({ role, name, photo }) => `
           <div class="party-item">
             <div class="party-card">
-              <img
-                src="${esc(photo)}"
-                alt="${esc(name)}"
-                class="party-photo"
-                loading="lazy"
-              />
+              ${
+                photo
+                  ? `<img src="${esc(photo)}" alt="${esc(name)}" class="party-photo" loading="lazy" />`
+                  : `<div class="party-photo party-photo-placeholder" aria-hidden="true"></div>`
+              }
               <p class="party-role">${esc(role)}</p>
-             <p class="party-name">${esc(name)}</p>
+              <p class="party-name">${esc(name)}</p>
             </div>
           </div>
         `,
@@ -440,7 +433,11 @@
 
   $$(".modal").forEach((modal) => {
     modal.addEventListener("click", (event) => {
-      if (event.target === modal || event.target.closest("[data-close]")) {
+      if (
+        event.target === modal ||
+        (event.target instanceof Element &&
+          event.target.closest("[data-close]"))
+      ) {
         closeModal(modal);
       }
     });
@@ -619,7 +616,7 @@
         .forEach((image) => image.remove());
 
       (data || [])
-        .filter((file) => file.id && file.name)
+        .filter((file) => file.id && file.name && !file.name.startsWith("."))
         .forEach((file) => {
           const filePath = `guest-uploads/${file.name}`;
 
@@ -629,17 +626,18 @@
 
           if (!publicData?.publicUrl) return;
 
-          // const image = document.createElement("img");
+          const image = document.createElement("img");
 
           image.src = publicData.publicUrl;
-          image.alt = "";
+          image.alt = "Guest wedding photo";
           image.className = "guest-uploaded-photo";
           image.loading = "lazy";
+          image.dataset.guestPhoto = "true";
 
           gallery.appendChild(image);
         });
     } catch (error) {
-      console.error("Could not load wedding photos:", error.message);
+      console.error("Could not load wedding photos:", error);
     }
   };
 
@@ -656,18 +654,19 @@
   };
 
   uploadButton?.addEventListener("click", async () => {
-    // Get guest name
-    const guestName = uploadGuestName?.value.trim();
+    const guestName = uploadGuestName?.value.trim() || "";
 
-    // Validate guest name
     if (!guestName) {
-      uploadStatus.textContent = "Please enter your name.";
+      if (uploadStatus) {
+        uploadStatus.textContent = "Please enter your name.";
+      }
+
       uploadGuestName?.focus();
       return;
     }
 
     if (!supabaseClient) {
-      toast("Photo service is unavailable.");
+      toast("Photo service is unavailable. Please try again later.");
       return;
     }
 
@@ -677,6 +676,8 @@
     }
 
     uploadButton.disabled = true;
+
+    const originalButtonText = uploadButton.textContent;
     uploadButton.textContent = "Uploading...";
 
     if (uploadStatus) {
@@ -689,30 +690,34 @@
     try {
       for (let index = 0; index < selectedPhotos.length; index++) {
         const file = selectedPhotos[index];
-
         const extension = ALLOWED_TYPES[file.type];
 
-        const fileName = `${createFileId()}.${extension}`;
+        if (!extension) {
+          failedPhotos.push(file);
+          continue;
+        }
 
+        const fileName = `${createFileId()}.${extension}`;
         const filePath = `guest-uploads/${fileName}`;
 
         if (uploadStatus) {
           uploadStatus.textContent = `Uploading photo ${index + 1} of ${selectedPhotos.length}...`;
         }
 
-        const { error } = await supabaseClient.storage
-          .from(PHOTO_BUCKET)
-          .upload(filePath, file, {
-            contentType: file.type,
-            upsert: false,
-          });
+        let storageUploadSucceeded = false;
 
-        if (error) {
-          console.error(`Upload failed for ${file.name}:`, error.message);
+        try {
+          const { error: uploadError } = await supabaseClient.storage
+            .from(PHOTO_BUCKET)
+            .upload(filePath, file, {
+              contentType: file.type,
+              upsert: false,
+            });
 
-          failedPhotos.push(file);
-        } else {
-          // Save the guest's name and photo path in Supabase.
+          if (uploadError) throw uploadError;
+
+          storageUploadSucceeded = true;
+
           const { error: detailsError } = await supabaseClient
             .from("wedding_photos")
             .insert([
@@ -722,50 +727,59 @@
               },
             ]);
 
-          if (detailsError) {
-            console.error("Could not save photo details:", detailsError);
+          if (detailsError) throw detailsError;
 
-            // Remove the uploaded file if its details could not be saved.
-            await supabaseClient.storage.from(PHOTO_BUCKET).remove([filePath]);
+          successfulUploads++;
+        } catch (fileError) {
+          console.error(`Could not upload ${file.name}:`, fileError);
 
-            failedPhotos.push(file);
-          } else {
-            successfulUploads++;
+          // Avoid leaving an image in Storage without its guest details.
+          if (storageUploadSucceeded) {
+            const { error: removeError } = await supabaseClient.storage
+              .from(PHOTO_BUCKET)
+              .remove([filePath]);
+
+            if (removeError) {
+              console.error("Could not remove incomplete upload:", removeError);
+            }
           }
+
+          failedPhotos.push(file);
         }
       }
+
+      selectedPhotos = failedPhotos;
 
       if (successfulUploads > 0) {
         await loadWeddingPhotos();
       }
 
-      // Keep only unsuccessful files so retrying
-      // does not upload successful photos again.
-      selectedPhotos = failedPhotos;
-
       if (failedPhotos.length === 0) {
-        uploadInput.value = "";
+        if (uploadInput) uploadInput.value = "";
+
         clearPhotoPreviews();
+
+        if (uploadGuestName) uploadGuestName.value = "";
 
         if (uploadStatus) {
           uploadStatus.textContent =
             "Your photos have been uploaded successfully!";
         }
 
-        toast("Your photos have been shared successfully");
+        toast("Your photos have been shared successfully.");
 
         closeAll();
       } else {
         showPhotoPreviews();
 
         if (uploadStatus) {
-          uploadStatus.textContent = `${successfulUploads} uploaded. ${failedPhotos.length} failed. Click Share photos to retry.`;
+          uploadStatus.textContent = `${successfulUploads} uploaded. ${failedPhotos.length} failed. You can try sharing the failed photos again.`;
         }
 
         toast(`${successfulUploads} uploaded, ${failedPhotos.length} failed.`);
       }
     } catch (error) {
-      console.error("Photo upload error:", error);
+      console.error("Photo upload process failed:", error);
 
       toast("Photo upload failed. Please try again.");
 
@@ -774,7 +788,7 @@
       }
     } finally {
       uploadButton.disabled = false;
-      uploadButton.textContent = "Share photos";
+      uploadButton.textContent = originalButtonText || "Share photos";
     }
   });
 
@@ -792,11 +806,21 @@
 
     lightbox.className = "modal lightbox";
     lightbox.setAttribute("aria-hidden", "true");
-    lightbox.innerHTML = "<img alt='Wedding photo enlarged'>";
+    lightbox.setAttribute("inert", "");
+
+    lightbox.innerHTML = '<img alt="Wedding photo enlarged">';
 
     document.body.appendChild(lightbox);
 
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightbox.setAttribute("inert", "");
+    };
+
     gallery.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+
       const image = event.target.closest("img");
 
       if (!image) return;
@@ -805,24 +829,22 @@
 
       if (!lightboxImage) return;
 
-      lightboxImage.src = image.src;
+      lightboxImage.src = image.currentSrc || image.src;
 
       lightbox.removeAttribute("inert");
       lightbox.setAttribute("aria-hidden", "false");
       lightbox.classList.add("open");
     });
 
-    lightbox.addEventListener("click", () => {
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-      lightbox.setAttribute("inert", "");
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        lightbox.classList.remove("open");
-        lightbox.setAttribute("aria-hidden", "true");
-        lightbox.setAttribute("inert", "");
+      if (event.key === "Escape" && lightbox.classList.contains("open")) {
+        closeLightbox();
       }
     });
   }
@@ -833,6 +855,11 @@
 
   const audio = $("#bg-music");
   const musicButton = $("#music-btn");
+
+  if (audio) {
+    audio.volume = 0.5;
+    audio.loop = true;
+  }
 
   musicButton?.addEventListener("click", async () => {
     if (!audio) {
@@ -848,6 +875,7 @@
         musicButton.setAttribute("aria-label", "Pause music");
       } catch (error) {
         console.error("Music could not play:", error);
+
         toast("Unable to play music.");
       }
     } else {
@@ -868,6 +896,7 @@
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("in");
+
             observerInstance.unobserve(entry.target);
           }
         });
@@ -895,22 +924,5 @@
     }
   });
 
-  console.log("HelloLove'26 initialized successfully ");
+  console.log("HelloLove'26 initialized successfully");
 })();
-
-const bgMusic = document.getElementById("bg-music");
-
-bgMusic.volume = 0.5;
-bgMusic.loop = true;
-
-function startMusic() {
-  bgMusic.play().catch((error) => {
-    console.log("Playback requires user interaction:", error);
-  });
-
-  document.removeEventListener("click", startMusic);
-  document.removeEventListener("touchstart", startMusic);
-}
-
-document.addEventListener("click", startMusic);
-document.addEventListener("touchstart", startMusic);
